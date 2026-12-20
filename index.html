@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delivery Profit</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#0b0d12;color:#f5f5f5;
+font-family:Arial,sans-serif;padding:20px;
+}
+.container{max-width:600px;margin:auto}
+header{padding:25px 0}
+h1{font-size:30px;margin:0}
+header p{color:#999}
+.card{
+background:#151922;border:1px solid #292f3b;
+padding:20px;border-radius:18px;margin:20px 0;
+}
+label{display:block;color:#bbb;margin:16px 0 8px}
+input,select{
+width:100%;padding:14px;background:#0b0d12;
+border:1px solid #343b49;border-radius:10px;
+color:white;font-size:17px;
+}
+button{
+width:100%;padding:16px;border:0;border-radius:12px;
+background:#36d399;color:#08120e;font-size:18px;
+font-weight:bold;margin-top:22px;
+}
+.result{
+background:#101f1b;border:1px solid #245c46;
+padding:20px;border-radius:15px;margin-top:20px;
+}
+.big{font-size:32px;color:#36d399;font-weight:bold}
+.row{display:flex;justify-content:space-between;
+padding:12px 0;border-bottom:1px solid #303642}
+small{color:#888}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Delivery Profit 🚀</h1>
+<p>Calcule ta vraie rentabilité de livreur</p>
+</header>
+
+<div class="card">
+<h2>Ta session</h2>
+
+<label>Plateforme</label>
+<select id="platform">
+<option>Uber Eats</option>
+<option>Deliveroo</option>
+<option>Autre</option>
+</select>
+
+<label>Chiffre d'affaires (€)</label>
+<input id="revenue" type="number" value="80">
+
+<label>Heures travaillées</label>
+<input id="hours" type="number" value="5">
+
+<label>Kilomètres parcourus (total)</label>
+<input id="km" type="number" value="60">
+
+<label>Consommation scooter (L / 100 km)</label>
+<input id="consumption" type="number" value="3">
+
+<label>Prix du carburant (€ / L)</label>
+<input id="fuel" type="number" value="1.80" step="0.01">
+
+<label>Cotisations (%)</label>
+<input id="tax" type="number" value="21.2" step="0.1">
+
+<label>Autres frais (€)</label>
+<input id="expenses" type="number" value="3">
+
+<button onclick="calculate()">Calculer ma rentabilité</button>
+</div>
+
+<div class="result">
+<p>Revenu estimé après frais</p>
+<div class="big" id="profit">0 €</div>
+<div class="row"><span>Après cotisations</span><span id="afterTax">0 €</span></div>
+<div class="row"><span>Carburant</span><span id="fuelCost">0 €</span></div>
+<div class="row"><span>Autres frais</span><span id="otherCost">0 €</span></div>
+<div class="row"><span>Net par heure</span><span id="hourly">0 €</span></div>
+<div class="row"><span>Net par kilomètre</span><span id="perKm">0 €</span></div>
+<div class="row"><span>Rentabilité</span><span id="margin">0 %</span></div>
+</div>
+<small>Estimation indicative. Pense à inclure l'entretien, l'assurance et l'amortissement du scooter dans tes frais.</small>
+</div>
+
+<script>
+function calculate(){
+const revenue=Number(document.getElementById('revenue').value)||0;
+const hours=Number(document.getElementById('hours').value)||0;
+const km=Number(document.getElementById('km').value)||0;
+const consumption=Number(document.getElementById('consumption').value)||0;
+const fuel=Number(document.getElementById('fuel').value)||0;
+const tax=Number(document.getElementById('tax').value)||0;
+const expenses=Number(document.getElementById('expenses').value)||0;
+
+const afterTax=revenue*(1-tax/100);
+const fuelCost=km*consumption/100*fuel;
+const profit=afterTax-fuelCost-expenses;
+const hourly=hours>0?profit/hours:0;
+const perKm=km>0?profit/km:0;
+const margin=revenue>0?profit/revenue*100:0;
+
+const euro=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+document.getElementById('profit').textContent=euro(profit);
+document.getElementById('afterTax').textContent=euro(afterTax);
+document.getElementById('fuelCost').textContent=euro(fuelCost);
+document.getElementById('otherCost').textContent=euro(expenses);
+document.getElementById('hourly').textContent=euro(hourly);
+document.getElementById('perKm').textContent=euro(perKm);
+document.getElementById('margin').textContent=margin.toFixed(1)+' %';
+}
+calculate();
+</script>
+</body>
+</html>
